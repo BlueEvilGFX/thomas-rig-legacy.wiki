@@ -5,5 +5,5 @@
 - [[Installing]]
 
 ## Rig Features
-- [[Armor]]
-- [[Custom Properties]]
+[[Armor]]
+[[Custom Properties]]
