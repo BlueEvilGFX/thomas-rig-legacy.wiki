@@ -1,7 +1,9 @@
 - [[Home]]
 - [[Guides]]
+
 ## Getting Started
-  - [[Installing]]
+- [[Installing]]
+
 ## Rig Features
-  - [[Armor]]
-  - [[Custom Properties]]
+- [[Armor]]
+- [[Custom Properties]]
