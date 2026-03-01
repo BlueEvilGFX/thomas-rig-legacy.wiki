@@ -1,4 +1,4 @@
 - [[Home]]
 - [[Guides]]
-- [[Armor]]
-- [[Installing]]
+  - [[Armor]]
+  - [[Installing]]
