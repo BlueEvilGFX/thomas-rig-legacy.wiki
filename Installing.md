@@ -30,7 +30,3 @@ After downloading the `.zip` file:
 3. Click **Install from Disk**.
 4. Select the downloaded `.zip` file.
 5. Enable **Thomas Rig Legacy** in the add-on list.
-
----
-
-That’s it — the add-on is now ready to use.
