@@ -1,5 +1,5 @@
 ## Home
-- [[Overview]]
+- [[Home]]
 
 ## Getting Started
 - [[Installing]]
