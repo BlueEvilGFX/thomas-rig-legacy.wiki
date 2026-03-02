@@ -7,10 +7,10 @@
 
 ## Rig Features
 - [[Settings]]
-- [[Armor]]
-- [[Assets]]
 - [[Material]]
 - [[Posing]]
+- [[Armor]]
+- [[Assets]]
 - [[Custom Properties]]
 
 ## Developer
