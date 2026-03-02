@@ -11,7 +11,7 @@ It uses and _append System_ to add armor any any other asset to the character. W
 ## Armor
 | Default | Custom | Texture |
 | --- | --- | --- |
-| <img width="406" height="237" alt="add_armor_default" src="https://github.com/user-attachments/assets/5bc59d6d-726d-4ad0-81db-cee8c49ed0b8" /> | <img width="410" height="316" alt="add_armor_custom" src="https://github.com/user-attachments/assets/364c245f-70fd-4e58-97a1-05939d0761e7" /> | <img width="413" height="282" alt="add_armor_texture" src="https://github.com/user-attachments/assets/9df29558-04a3-4df7-a865-85da04417364" /> |
+| <img alt="add_armor_default" src="https://github.com/user-attachments/assets/5bc59d6d-726d-4ad0-81db-cee8c49ed0b8" /> | <img alt="add_armor_custom" src="https://github.com/user-attachments/assets/364c245f-70fd-4e58-97a1-05939d0761e7" /> | <img alt="add_armor_texture" src="https://github.com/user-attachments/assets/9df29558-04a3-4df7-a865-85da04417364" /> |
 |  |  |  |
 
 ## Assets
