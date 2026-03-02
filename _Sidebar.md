@@ -9,7 +9,6 @@
 - [[Settings]]
 - [[Material]]
 - [[Posing]]
-- [[Armor]]
 - [[Assets]]
 - [[Custom Properties]]
 
