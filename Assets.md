@@ -10,6 +10,10 @@ The asset settings are located at the bottom of the UI in the *Design** tab. The
 > [!IMPORTANT]
 > The extension is not shipped with the original Minecraft textures. Therefore, if you have not loaded them you cannot use those. Fallback textures are available but do not cover every texture.
 
+> [!NOTE]
+> Hiding armor requires doing it manually in the Outliner.
+> If you want to remove the armor completely, simply delete the object.
+
 ## Assets
 | Armor | Cape| Elytra | Additional Assets |
 | --- | --- | --- | --- |
