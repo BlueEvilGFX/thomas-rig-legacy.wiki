@@ -1,6 +1,5 @@
 # Welcome to the Thomas Rig Legacy Wiki
 
-Welcome to the **Thomas Rig Legacy Wiki**!  
 Here you’ll find documentation, setup instructions, and guides for using the rig effectively.
 
 ## About Thomas Rig Legacy
