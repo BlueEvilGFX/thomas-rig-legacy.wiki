@@ -5,5 +5,5 @@
 >  - **Commercial use is fully permitted**, including animations, thumbnail, renders, and other production work. 
 >  - If you **redistribute or modifiy** the rig, you must also release your version under the **GPL-3.0** and keep the source accessible.
 >  - You may not present the rig as your own creation; the original authorhip must remain clear.
->  - Attribution is strongly appreciated. Please consider crediting the [author](https://www.youtube.com/@BlueEvilGFX), this [GitHub Repository](https://github.com/BlueEvilGFX/thomas-rig-legacy/) or the [Blender extensionentry ](https://extensions.blender.org/add-ons/thomas-rig-legacy/).
+>  - Attribution is strongly appreciated. Please consider crediting the [author](https://www.youtube.com/@BlueEvilGFX), this [GitHub Repository](https://github.com/BlueEvilGFX/thomas-rig-legacy/) or the [Blender extension entry ](https://extensions.blender.org/add-ons/thomas-rig-legacy/).
 
