@@ -12,5 +12,8 @@
 - [[Assets]]
 - [[Custom Properties]]
 
+## Important Notes
+- [[Important notes]]
+
 ## Developer
 (Codebase)
