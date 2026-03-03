@@ -18,3 +18,9 @@ With permission from Thomas Animations, this third iteration of refinements evol
 - Seamless integration within Blender  
 - Direct availability through the Blender Extensions Platform  
 - Many more features
+
+## Contact
+[![Join our Discord](https://img.shields.io/badge/Join_our_Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](
+https://discord.com/invite/3mybvgB6wE)
+
+
