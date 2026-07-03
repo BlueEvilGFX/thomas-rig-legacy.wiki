@@ -10,7 +10,7 @@
 - [[Material]]
 - [[Posing]]
 - [[Assets]]
-- [[Cuarom UI TOML Guide]]
+- [[Custom UI TOML Guide]]
 
 ## Important Notes
 - [[Important notes]]
