@@ -1,42 +1,99 @@
-## Custom Properties in UI
-<img width="228" height="36" alt="image" src="https://github.com/user-attachments/assets/6144e660-37a1-4995-940c-ce4e629d4240" />
+## Custom UI TOML Guide
 
-Custom properties normally have to be accessed on the bone or object where they were created. In this rig, however, you can display them directly in the rig UI. Only a few steps are required:
+If you want to display your custom properties not as a default list like the extension would do you can define how they should be displayed. For this we use a custom `TOML` system. This is a restricted system with limited functionality.
+This guide explains how to format and structure TOML files to generate UI elements in the rig ui panel.
 
-1. Create your custom properties. The recommended place is the dedicated user properties bone, which can be unhidden using the **bone** toggle next to the empty data‑block selector.
-2. Open the custom property display using the triangle button. Here will all properties on this bone be listed.
-3. (Optional) Add a custom display script to format the properties in the UI.
+### The Component Hierarchy
+Every UI element is treated as an item in a list (`[[layout]]`). Elements that group other elements (like `row`, `column`, `box`, or `split`) must contain a `children` array holding nested elements.
 
-## Using a Custom UI Script
-A custom formatted UI requires a small Python script. Start by creating a new text datablock in Blender’s Text Editor. Then assign this text block in the “Custom UI” field (shown in the image above). The script inside this text block controls how your custom properties are displayed.
+### Property Types
+When generating UI properties (`type = "prop"`), the configuration changes depending on whether you are targeting **Rig/Bone Custom Properties** or **Native Blender Settings**.
 
-The following variables are available inside the script:
-- `layout` - the default layout
-- `box` - a boxed layout (recommended)
-- `context` - the current Blender context
-- `rig` - a reference to the active rig selected in the rig selector
-- `user_props` - a reference to the user properties bone
+#### 1. Rig / Bone Custom Properties (`#user_props`)
+Use this when you want to display custom properties assigned to your rig's bones.
 
-The **first line** of the script must contain:
-```python
-# PYTHON
+* **`data`**: Must be set to `"#user_props"`
+* **`property`**: Must include brackets and quotes: `"['your_prop_name']"`
+
+**Example:**
+```toml
+[[layout]]
+type = "row"
+align = true
+children = [
+    { type = "prop", data = "#user_props", property = "['ik_fk_switch']", text = "IK/FK Switch", toggle = true },
+    { type = "prop", data = "#user_props", property = "['stretch_amount']", slider = true }
+]
 ```
-Without this line, the extension will not execute the script.
 
-For more information on available UI elements and layout functions, see Blender's UI API (`bpy.types.UILayout`) in the official documentation: <https://docs.blender.org/api/current/bpy.types.UILayout.html>
+#### 2. Native Blender Settings (`context`)
+Use this to expose global Blender settings directly in your custom panel.
+- `data`: Must be set to `"context"`
+- `property`: Write the native Python path, ommiting `bpy.context.`.
+- _Note_: Do not use brackets here unless targeting specific collection items
 
-## Example Script
+**Example**
+```toml
+[[layout]]
+type = "split"
+factor = 0.6
+children = [
+    # Adjusting Render Settings (automatically resolved to scene.render)
+    { type = "prop", data = "context", property = "render.engine", text = "Render Engine" },
+    # Adjusting Viewport Raytracing
+    { type = "prop", data = "context", property = "scene.eevee.use_raytracing", text = "Raytracing" }
+]
+```
 
-```python
-# PYTHON
+## Supported Layout And Optional Attributes
+| Layout (`type`) | Optional Attribute |
+|-------|-------|
+| `box` ||
+| `column` | `align` |
+| `row` | `align` |
+| `split` | `align`, `factor` |
+| `label` | `text`, `icon` |
+| `prop` | `text`, `icon`, `expand`, `slider`, `toggle`, `icon_only`, `emboss`, `invert_checkbox` |
 
-box.label(text="This is a label")   # Display a simple label
+**Note on Booleans:** Ensure all toggle options like `align`, `slider`, or `toggle` are written as native TOML booleans (`true`/`false`), NOT as strings (`"true"`/`"false"`).^
 
-box.prop(user_props, '["prop"]')    # Display a custom property from the user props bone
 
-box.prop(rig.data, "pose_position") # Display a rig property
+## Fulll Example
+```toml
+# 1st element on the main layout
+[[layout]]
+type = "label"
+text = "Label1 test"
+icon = "INFO"
 
+# 2nd element on the main layout
+[[layout]]
+type = "row"
+align = true
+children = [
+    { type = "prop", data = "#user_props", property = "['prop1']", text = "1", toggle = true },
+    { type = "prop", data = "#user_props", property = "['prop2']", text = "2", toggle = true },
+    { type = "prop", data = "#user_props", property = "['prop3']", text = "3", toggle = true },
+    { type = "prop", data = "#user_props", property = "['prop5']", text = "5", toggle = true }
+]
+
+# 3d element on the main layout
+[[layout]]
+type = "row"
+align = false
+children = [
+    { type = "prop", data = "#user_props", property = "['prop4']", toggle = true }
+]
+
+# 4th element on the main layout
+[[layout]]
+type = "split"
+align = false
+factor = 0.6
+children = [
+    { type = "prop", data = "context", property = "render.resolution_x", text="vec3 bool"}
+]
 ```
 
 > [!CAUTION]
-> Only open or execute rigs you trust when using this feature. Custom UI scripts can contain malicious code if created by untrusted users.
+> This is an advanced rig feature. Correct `TOML` formatting is essential.
